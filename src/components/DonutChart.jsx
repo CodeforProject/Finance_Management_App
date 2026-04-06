@@ -1,8 +1,32 @@
-import { useState } from "react";
-import { formatCurrency } from "../data/mockData";
+import { useState, useMemo } from "react";
+import { formatCurrency, categoryColors } from "../data/mockData";
 
-export default function DonutChart({ spendingByCategory }) {
+export default function DonutChart({ transactions }) {
   const [hoveredIndex, setHoveredIndex] = useState(null);
+
+  const spendingByCategory = useMemo(() => {
+    if (!transactions || transactions.length === 0) return [];
+
+    const catMap = {};
+    transactions
+      .filter((t) => t.type === "expense")
+      .forEach((t) => {
+        if (!catMap[t.category]) catMap[t.category] = 0;
+        catMap[t.category] += t.amount;
+      });
+
+    const total = Object.values(catMap).reduce((s, v) => s + v, 0);
+    if (total === 0) return [];
+
+    return Object.entries(catMap)
+      .sort((a, b) => b[1] - a[1])
+      .map(([category, amount]) => ({
+        category,
+        amount,
+        percent: Math.round((amount / total) * 100),
+        color: categoryColors[category] || "#3d8bff",
+      }));
+  }, [transactions]);
 
   if (!spendingByCategory || spendingByCategory.length === 0) {
     return (
@@ -15,10 +39,10 @@ export default function DonutChart({ spendingByCategory }) {
     );
   }
 
-  const total        = spendingByCategory.reduce((s, c) => s + c.amount, 0);
-  const radius       = 70;
+  const total         = spendingByCategory.reduce((s, c) => s + c.amount, 0);
+  const radius        = 70;
   const circumference = 2 * Math.PI * radius;
-  let offset         = 0;
+  let offset          = 0;
 
   const segments = spendingByCategory.map((cat) => {
     const dash    = (cat.percent / 100) * circumference;
@@ -65,10 +89,9 @@ export default function DonutChart({ spendingByCategory }) {
             />
           ))}
 
-          {/* Center — show hovered or total */}
           {hovered ? (
             <>
-              <text x="100" y="88" textAnchor="middle" className="donut-center-label">
+              <text x="100" y="88"  textAnchor="middle" className="donut-center-label">
                 {hovered.category}
               </text>
               <text x="100" y="106" textAnchor="middle" className="donut-center-value"
@@ -90,7 +113,6 @@ export default function DonutChart({ spendingByCategory }) {
         </svg>
       </div>
 
-      {/* Legend */}
       <div className="donut-legend">
         {spendingByCategory.map((cat, i) => (
           <div

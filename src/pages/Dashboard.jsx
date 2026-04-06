@@ -15,7 +15,7 @@ export default function Dashboard({ role, setActivePage, transactions, setTransa
       {/* Row 2 — Bar Chart + My Cards */}
       <div className="dashboard-row">
         <div className="dashboard-col-left">
-          <BarChart monthlyData={stats.monthlyData} />
+          <BarChart transactions={transactions} />
         </div>
         <div className="dashboard-col-right">
           <MyCards role={role} />
@@ -23,7 +23,7 @@ export default function Dashboard({ role, setActivePage, transactions, setTransa
       </div>
 
       {/* Row 3 — Line Chart full width */}
-      <LineChart monthlyData={stats.monthlyData} />
+      <LineChart transactions={transactions} />
 
       {/* Row 4 — Recent Transactions + Donut Chart */}
       <div className="dashboard-row">
@@ -36,7 +36,7 @@ export default function Dashboard({ role, setActivePage, transactions, setTransa
           />
         </div>
         <div className="dashboard-col-right">
-          <DonutChart spendingByCategory={stats.spendingByCategory} />
+          <DonutChart transactions={transactions} />
         </div>
       </div>
 
