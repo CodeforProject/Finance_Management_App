@@ -148,8 +148,8 @@ export default function Settings({ role, setRole, theme, toggleTheme }) {
                       >
                         <option>English</option>
                         <option>Hindi</option>
-                        <option>Spanish</option>
-                        <option>French</option>
+                        {/* <option>Spanish</option>
+                        <option>French</option> */}
                       </select>
                     </div>
                   </div>
