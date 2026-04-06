@@ -59,7 +59,7 @@ export default function Support() {
           { icon: "📖", title: "Documentation",  sub: "Browse user guides" },
           { icon: "💬", title: "Live Chat",       sub: "Chat with support" },
           { icon: "📧", title: "Email Support",   sub: "support@paycent.com" },
-          { icon: "🐛", title: "Report a Bug",    sub: "Help us improve" },
+          { icon: "🐛", title: "Report a Issue",    sub: "Help us improve" },
         ].map((item) => (
           <div className="support-quick-card" key={item.title}>
             <div className="support-quick-icon">{item.icon}</div>
